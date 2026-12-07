@@ -1,0 +1,4 @@
+name=Eyes Mod API
+version=0.2.0
+author=Kibokit
+description=Game events, player and monster access, resources, hooks and live configuration.
