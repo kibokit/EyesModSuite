@@ -1,0 +1,3 @@
+config=SDKExample
+bool|Verbose|Log sample events|true||Log game starts and sack clicks.
+float|FovScale|Monster camera effect scale|1|0.5,1.5,0.1|1 leaves the original game unchanged.

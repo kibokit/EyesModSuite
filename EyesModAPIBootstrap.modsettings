@@ -1,0 +1,4 @@
+# Live-aware settings of API 0.2.0
+config=EyesModAPI-Diagnostics
+bool|Enabled|Enable API diagnostics|true||Enable diagnostics immediately. Core API stays active.
+bool|Overlay|Show diagnostics overlay|true||Show or hide the F7 overlay immediately.

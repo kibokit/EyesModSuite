@@ -1,0 +1,7 @@
+name=Eyes SDK Example
+version=1.0.0
+author=Kibokit
+description=Demonstrates live settings, game events, logging and installed method hooks. Default settings do not change gameplay.
+api=0.2.0
+depends=EyesModAPIBootstrap.dll>=0.2.0
+order=100
