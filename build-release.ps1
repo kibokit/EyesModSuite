@@ -13,6 +13,14 @@ try {
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst)|Out-Null
         Copy-Item -LiteralPath $src -Destination $dst
     }
+    $cecil=Join-Path $build 'Mono.Cecil.dll'
+    $identity=[Reflection.AssemblyName]::GetAssemblyName($cecil)
+    if($identity.Name -ne 'Mono.Cecil' -or $identity.Version.ToString() -ne '0.11.5.0'){throw 'Expected Mono.Cecil 0.11.5 net40.'}
+    $tools=Join-Path $stage 'tools';New-Item -ItemType Directory -Path $tools|Out-Null
+    Copy-Item -LiteralPath $cecil -Destination (Join-Path $tools 'Mono.Cecil.dll')
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Mono.Cecil-LICENSE.txt') -Destination (Join-Path $tools 'Mono.Cecil-LICENSE.txt')
+    ((Get-FileHash -LiteralPath $cecil -Algorithm SHA256).Hash.ToLowerInvariant()+'  Mono.Cecil.dll')|Set-Content -LiteralPath (Join-Path $tools 'Mono.Cecil.dll.sha256') -Encoding ASCII
+    'Prebuilt release: extract the entire ZIP and run Install.cmd. Mono.Cecil 0.11.5 is already included; no NuGet download is needed.'|Set-Content -LiteralPath (Join-Path $stage 'OFFLINE-INSTALL.txt') -Encoding ASCII
     $bin=Join-Path $stage 'bin';New-Item -ItemType Directory -Path $bin|Out-Null
     $names=@('EyesModRuntime.dll','EyesModAPI.dll','EyesModAPIBootstrap.dll','EyesModManager.dll','Patcher.exe')
     $sums=@();foreach($name in $names){
